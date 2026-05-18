@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roadmap @kendravibes — TuCuentaOnly</title>
+<style>
+  :root {
+    --brand-pink: #d7b3cd;
+    --brand-peach: #ffb997;
+    --brand-purple: #89547a;
+    --brand-purple-dark: #5d3852;
+    --brand-purple-deep: #3d2438;
+    --brand-bg: #fdf6fa;
+    --brand-card: #ffffff;
+    --brand-text: #3d2438;
+    --brand-muted: #8a6b80;
+    --brand-border: #f0dce8;
+    --brand-soft: #fbe9f2;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Montserrat', 'Segoe UI', sans-serif;
+    background: var(--brand-bg);
+    color: var(--brand-text);
+    min-height: 100vh;
+    padding: 32px 16px 60px;
+    line-height: 1.5;
+  }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    margin-bottom: 36px;
+  }
+  .header .brand-tag {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--brand-purple);
+    text-transform: uppercase;
+    background: var(--brand-soft);
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+    font-weight: 700;
+  }
+  .header h1 {
+    font-size: 34px;
+    font-weight: 800;
+    color: var(--brand-purple-deep);
+    letter-spacing: -0.5px;
+  }
+  .header h1 span { color: var(--brand-peach); }
+  .header .sub {
+    font-size: 14px;
+    color: var(--brand-muted);
+    margin-top: 8px;
+  }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+  .tab {
+    padding: 10px 24px;
+    border-radius: 24px;
+    border: 1.5px solid var(--brand-pink);
+    background: transparent;
+    color: var(--brand-purple);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .2s;
+    font-family: inherit;
+    letter-spacing: 0.3px;
+  }
+  .tab.active {
+    background: var(--brand-purple);
+    border-color: var(--brand-purple);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(137, 84, 122, 0.25);
+  }
+  .tab:hover:not(.active) { background: var(--brand-soft); }
+
+  /* WEEK PANEL */
+  .week-panel { display: none; }
+  .week-panel.active { display: block; }
+
+  /* PROGRESS BAR */
+  .progress-wrap {
+    max-width: 1100px;
+    margin: 0 auto 28px;
+    background: #fff;
+    border-radius: 14px;
+    padding: 16px 22px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border: 1px solid var(--brand-border);
+    box-shadow: 0 2px 12px rgba(137, 84, 122, 0.06);
+  }
+  .progress-label {
+    font-size: 12px;
+    color: var(--brand-muted);
+    white-space: nowrap;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .progress-bar-outer {
+    flex: 1;
+    height: 10px;
+    background: var(--brand-soft);
+    border-radius: 5px;
+    overflow: hidden;
+  }
+  .progress-bar-inner {
+    height: 100%;
+    background: linear-gradient(90deg, var(--brand-purple), var(--brand-pink), var(--brand-peach));
+    border-radius: 5px;
+    transition: width .4s;
+  }
+  .progress-pct {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--brand-purple);
+    white-space: nowrap;
+    min-width: 40px;
+    text-align: right;
+  }
+
+  /* LEGEND */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: center;
+    max-width: 1100px;
+    margin: 0 auto 28px;
+    padding: 14px 16px;
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid var(--brand-border);
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--brand-muted);
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+  .legend-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+  }
+
+  /* DAY GRID */
+  .day-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 18px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* DAY CARD */
+  .day-card {
+    background: var(--brand-card);
+    border: 1.5px solid var(--brand-border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all .2s;
+    box-shadow: 0 2px 12px rgba(137, 84, 122, 0.06);
+  }
+  .day-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(137, 84, 122, 0.12);
+  }
+  .day-card.special { border-color: var(--brand-peach); }
+
+  .day-header {
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--brand-border);
+    background: linear-gradient(135deg, var(--brand-soft), #fff);
+  }
+  .day-card.special .day-header {
+    background: linear-gradient(135deg, #fff2e8, #fff);
+    border-bottom-color: #ffd9be;
+  }
+
+  .day-label {
+    font-size: 10px;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: var(--brand-muted);
+    font-weight: 700;
+  }
+  .day-num {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--brand-purple);
+    letter-spacing: -0.3px;
+  }
+  .day-card.special .day-num { color: #d6803f; }
+
+  .day-badge {
+    font-size: 10px;
+    padding: 4px 11px;
+    border-radius: 12px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .badge-setup { background: #fde8f0; color: #b04875; }
+  .badge-start { background: #e8f5ee; color: #3a8060; }
+  .badge-routine { background: #e8eef8; color: #4868a0; }
+  .badge-review { background: #fff2e0; color: #b06d20; }
+
+  .day-body { padding: 14px 18px; }
+
+  /* TASK */
+  .task {
+    border-bottom: 1px solid var(--brand-border);
+    padding: 10px 0;
+  }
+  .task:last-child { border-bottom: none; }
+
+  .task-main {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+  }
+
+  .checkbox {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    border-radius: 6px;
+    border: 1.8px solid var(--brand-purple);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+    transition: all .15s;
+    background: #fff;
+  }
+  .task.done .checkbox {
+    background: var(--brand-purple);
+    border-color: var(--brand-purple);
+  }
+  .checkbox svg { display: none; }
+  .task.done .checkbox svg { display: block; }
+
+  .task-content { flex: 1; min-width: 0; }
+
+  .task-text {
+    font-size: 13.5px;
+    color: var(--brand-text);
+    line-height: 1.45;
+    font-weight: 500;
+  }
+  .task.done .task-text {
+    text-decoration: line-through;
+    opacity: 0.5;
+  }
+
+  .task-tag {
+    display: inline-block;
+    font-size: 9.5px;
+    padding: 2.5px 8px;
+    border-radius: 10px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    margin-right: 6px;
+    vertical-align: middle;
+    text-transform: uppercase;
+  }
+  .tag-wu  { background: #fff2e0; color: #b06d20; }
+  .tag-ctx { background: #e8eef8; color: #4868a0; }
+  .tag-ppv { background: #fde8f0; color: #b04875; }
+  .tag-gn  { background: #ebe8f8; color: #6a4ea0; }
+  .tag-drp { background: #f5e8f5; color: #8848a0; }
+  .tag-fix { background: #e8f5ee; color: #3a8060; }
+  .tag-rep { background: #fff8d8; color: #8a6b20; }
+
+  /* CAPTION/SCRIPT */
+  .scripts {
+    margin-top: 10px;
+    margin-left: 30px;
+    padding: 10px 14px;
+    background: var(--brand-soft);
+    border-left: 3px solid var(--brand-pink);
+    border-radius: 8px;
+    display: none;
+  }
+  .task.show-scripts .scripts { display: block; }
+
+  .scripts-title {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--brand-purple);
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+  .script-item {
+    font-size: 12.5px;
+    color: var(--brand-text);
+    padding: 5px 0;
+    border-bottom: 1px dashed #e8d4e0;
+    font-style: italic;
+    line-height: 1.45;
+  }
+  .script-item:last-child { border-bottom: none; }
+  .script-item::before {
+    content: '"';
+    color: var(--brand-purple);
+    font-weight: 700;
+    font-style: normal;
+  }
+  .script-item::after {
+    content: '"';
+    color: var(--brand-purple);
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  .toggle-scripts {
+    background: none;
+    border: none;
+    color: var(--brand-purple);
+    font-size: 11px;
+    cursor: pointer;
+    margin-top: 4px;
+    margin-left: 30px;
+    padding: 2px 0;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    text-decoration: underline;
+    text-decoration-color: var(--brand-pink);
+    text-underline-offset: 3px;
+    font-family: inherit;
+  }
+  .toggle-scripts:hover { color: var(--brand-purple-dark); }
+  .toggle-scripts .arrow { display: inline-block; transition: transform .2s; }
+  .task.show-scripts .toggle-scripts .arrow { transform: rotate(180deg); }
+
+  /* RESET BTN */
+  .reset-btn {
+    display: block;
+    margin: 36px auto 0;
+    padding: 10px 28px;
+    background: transparent;
+    border: 1.5px solid var(--brand-pink);
+    border-radius: 24px;
+    color: var(--brand-purple);
+    font-size: 12px;
+    cursor: pointer;
+    transition: all .2s;
+    font-family: inherit;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .reset-btn:hover {
+    background: var(--brand-purple);
+    color: #fff;
+    border-color: var(--brand-purple);
+  }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    margin-top: 44px;
+    font-size: 11px;
+    color: var(--brand-muted);
+    letter-spacing: 1.5px;
+  }
+  .footer a {
+    color: var(--brand-purple);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  @media (max-width: 600px) {
+    .header h1 { font-size: 26px; }
+    .day-grid { grid-template-columns: 1fr; }
+    .tab { padding: 8px 16px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="brand-tag">TuCuentaOnly Management</div>
+  <h1>@kendra<span>vibes</span></h1>
+  <div class="sub">Roadmap · Primeras 2 semanas · Mayo 2026</div>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="switchWeek(1)">Semana 1 — Arrancar</button>
+  <button class="tab" onclick="switchWeek(2)">Semana 2 — Consolidar</button>
+</div>
+
+<div class="progress-wrap">
+  <span class="progress-label">Progreso</span>
+  <div class="progress-bar-outer">
+    <div class="progress-bar-inner" id="progressBar" style="width:0%"></div>
+  </div>
+  <span class="progress-pct" id="progressPct">0%</span>
+</div>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:#b06d20"></div> Wake Up</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#4868a0"></div> Context</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#b04875"></div> PPV</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#6a4ea0"></div> Goodnight</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#8848a0"></div> Drops</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#3a8060"></div> Setup / Fix</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#8a6b20"></div> Reporte</div>
+</div>
+
+<!-- SEMANA 1 -->
+<div class="week-panel active" id="week1">
+  <div class="day-grid">
+
+    <!-- DÍA 1 -->
+    <div class="day-card special">
+      <div class="day-header">
+        <div>
+          <div class="day-label">Semana 1</div>
+          <div class="day-num">Día 1</div>
+        </div>
+        <span class="day-badge badge-setup">SETUP</span>
+      </div>
+      <div class="day-body">
+
+        <div class="task">
+          <div class="task-main" onclick="toggleDone(this)">
+            <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="task-content"><span class="task-text"><span class="task-tag tag-fix">Setup</span>Limpiar bóveda — eliminar TODO el material ajeno</span></div>
+          </div>
+        </div>
+
+        <div class="task">
+          <div class="task-main" onclick="toggleDone(this)">
+            <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="task-content"><span class="task-text"><span class="task-tag tag-fix">Setup</span>Organizar carpetas: Feed / Drip Sets / PPV Singles / Premium $40+</span></div>
+          </div>
+        </div>
+
+        <div class="task">
+          <div class="task-main" onclick="toggleDone(this)">
+            <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="task-content"><span class="task-text"><span class="task-tag tag-fix">Setup</span>Cambiar bio por la nueva</span></div>
+          </div>
+          <button class="toggle-scripts" onclick="toggleScripts(this)">Ver bio nueva <span class="arrow">▼</span></button>
+          <div class="scripts">
+            <div class="scripts-title">Bio nueva (copiar tal cual)</div>
+            <div class="script-item">I'm Kendra 🇺🇾 · 27 · Real & uncensored 🔥 — 🌶️ The kind of woman you think about when you can't sleep. I don't just send content — I create experiences. ✨ Intimate. Personal. Just for you. Tell me what you want, baby... I'm already thinking about you 👇 📩 Message me now — I reply to everyone.</div>
+          </div>
+        </div>
+
+        <div class="task">
+          <div class="task-main" onclick="toggleDone(this)">
+            <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="task-content"><span class="task-text"><span class="task-tag tag-fix">Setup</span>Cambiar welcome message</span></div>
+          </div>
+          <button class="toggle-scripts" onclick="toggleScripts(this)">Ver welcome nuevo <span class="arrow">▼</span></button>
+          <div class="scripts">
+            <div class="scripts-title">Welcome message nuevo</div>
+            <div class="script-item">Hey baby 🌶️ I've been waiting for you... I'm Kendra — and I don't do boring. Quick question... Are you more 1️⃣ dominant or 2️⃣ someone who likes to be guided? 😈 Answer me and I'll send you something 👀🔒</div>
+          </div>
+        </div>
+
+        <div class="task">
+          <div class="task-main" onclick="toggleDone(this)">
+            <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="task-content"><span class="task-text"><span class="task-tag tag-fix">Setup</span>Crear listas: Today / Top Spenders / Dominant / Guided / Drip 1-2-3</span></div>
+          </div>
+        </div>
+
+        <div class="task">
+          <div class="task-main" onclick="toggleDone(this)">
+            <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="task-content"><span class="task-text"><span class="task-tag tag-fix">Setup</span>Precio mínimo PPV → $9 (revisar todos los programados)</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- DÍA 2 -->
+    <div class="day-card special">
+      <div class="day-header">
+        <div>
+          <div class="day-label">Semana 1</div>
+          <div class="day-num">Día 2</div>
+        </div>
+        <span class="day-badge badge-start">ARRANQUE</span>
+      </div>
+      <div class="day-body">
+
+        <div class="task">
+          <div class="task-main" onclick="toggleDone(this)">
+            <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="task-content"><span class="task-text"><span class="task-tag tag-wu">Wake Up</span>5 mensajes texto/audio — cada 30-45 min desde que te levantás</span></div>
+          </div>
+          <button class="toggle-scripts" onclick="toggleScripts(this)">Ver scripts <span class="arrow">▼</span></button>
+          <div class="scripts">
+            <div class="scripts-title">Wake Up — rotar entre estos</div>
+            <div class="script-item">¿Estás despierto? 👀 Necesito contarte algo que pasó anoche...</div>
+            <div class="script-item">No sabés lo que soñé baby... 😈 y vos eras el protagonista</div>
+            <div class="script-item">Me desperté pensando en vos... ¿qué estás haciendo? 🙈</div>
+            <div class="script-item">Voicenote 5-10 seg susurrando: "Buenos días baby..."</div>
+            <div class="script-item">¿Me ayudás a elegir algo para hoy? 👀 Te mando opciones</div>
+          </div>
+        </div>
+
+        <div class="task">
+          <div class="task-main" onclick="toggleDone(this)">
+            <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="task-content"><span class="task-text"><span class="task-tag tag-ctx">Context</span>10 mensajes — fotos SFW + encuestas cada 20 min</span></div>
+          </div>
+          <button class="toggle-scripts" onclick="toggleScripts(this)">Ver scripts <span class="arrow">▼</span></button>
+          <div class="scripts">
+            <div class="scripts-title">Context — rotar foto + texto/encuesta</div>
+            <div class="script-item">¿Qué preferís ver hoy? 🔴 Lencería roja · ⚫ Lencería negra</div>
+            <div class="script-item">¿Cómo te gusto más? 👗 Vestida y coqueta · 😈 Sin mucha ropa</div>
+            <div class="script-item">Recién salí de la ducha... ¿te gusta lo que ves? 💦</div>
+            <div class="script-item">Necesito tu opinión sobre este outfit baby 👀</div>
+            <div class="script-item">¿Gentle o rough? Quiero saber qué te prende más 🔥</div>
+            <div class="script-item">Mirá lo que me puse hoy... ¿me lo saco? 👀</div>
+          </div>
+        </div>
+
+        <div class="task">
+          <div class="task-main" onclick="toggleDone(this)">
+            <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="task-content"><span class="task-text"><span class="task-tag tag-ppv">PPV</span>5 mensajes video + PPV $9–$15 (tarde, post interacción)</span></div>
+          </div>
+          <button class="toggle-scripts" onclick="toggleScripts(this)">Ver scripts <span class="arrow">▼</span></button>
+          <div class="scripts">
+            <div class="scripts-title">PPV $9–$15 — rotar</div>
+            <div class="script-item">Filmé algo esta mañana que no puedo subir al feed... es demasiado para eso 🙈 Pensé en vos cuando lo grabé 🔒</div>
+            <div class="script-item">No tenés idea lo que estaba haciendo anoche baby... grabé todo 🎥 Esto es solo para los míos 🔒🔥</div>
+            <div class="script-item">Me dio un poco de vergüenza pero al final lo grabé... ¿lo abrís? 👀🔒</div>
+            <div class="script-item">Te lo prometí y acá está 🔥 Espero que te guste tanto como me gustó hacerlo 🔒</div>
+            <div class="script-item">Esto NADIE lo vio todavía... vos sos el primero baby 🔒💦</div>
+          </div>
+        </div>
+
+        <div class="task">
+          <div class="task-main" onclick="toggleDone(this)">
+            <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="task-content"><span class="task-text"><span class="task-tag tag-drp">Drops</span>10 collages — 3 screenshots c/u, entre 18–23hs</span></div>
+          </div>
+        </div>
+
+        <div class="task">
+          <div class="task-main" onclick="toggleDone(this)">
+            <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="task-content"><span class="task-text"><span class="task-tag tag-ppv">PPV nocturno</span>5 PPV programados $12–$25 (fans EEUU)</span></div>
+          </div>
+          <button class="toggle-scripts" onclick="toggleScripts(this)">Ver scripts <span class="arrow">▼</span></button>
+          <div class="scripts">
+            <div class="scripts-title">PPV nocturno $12–$25</div>
+            <div class="script-item">Me imagino que ya estás en la cama... yo también 😏 mirá lo que estoy haciendo 🔒</div>
+            <div class="script-item">No puedo dormir baby... necesitaba grabarte esto 🌙🔒</div>
+            <div class="script-item">Última cosa antes de dormir... esto es solo para vos 🔥🔒</div>
+            <div class="script-item">Ok necesito decirte algo... me estuve conteniendo con vos. Ya no más 🔒 Esta soy yo de verdad 😈</div>
+          </div>
+        </div>
+
+        <div class="task">
+          <div class="task-main" onclick="toggleDone(this)">
+            <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="task-content"><span class="task-text"><span class="task-tag tag-gn">Goodnight</span>10 mensajes — voice notes + fotos caseras cada 30 min</span></div>
+          </div>
+          <button class="toggle-scripts" onclick="toggleScripts(this)">Ver scripts <span class="arrow">▼</span></button>
+          <div class="scripts">
+            <div class="scripts-title">Goodnight — voice notes + fotos cama</div>
+            <div class="script-item">🎤 Hola baby... [5-10 seg susurrando] ...ya me voy a dormir pero quería desearte las buenas noches primero 💋</div>
+            <div class="script-item">Foto en la cama: ¿me acompañás esta noche? 🌙</div>
+            <div class="script-item">🎤 Audio: "Pensé en vos todo el día... ¿soñás conmigo?"</div>
+            <div class="script-item">Foto sin makeup, cara real: así me ves nadie 🤍</div>
+            <div class="script-item">🎤 Audio susurrando: "Buenas noches mi amor... mañana te mando algo especial"</div>
+          </div>
+        </div>
+
+        <div class="task">
+          <div class="task-main" onclick="toggleDone(this)">
+            <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="task-content"><span class="task-text"><span class="task-tag tag-fix">Feed</span>1 post mañana + 1 post noche (sugestivo, no explícito)</span></div>
+          </div>
+        </div>
+
+        <div class="task">
+          <div class="task-main" onclick="toggleDone(this)">
+            <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="task-content"><span class="task-text"><span class="task-tag tag-fix">Listas</span>Clasificar respuestas welcome → Dominant o Guided</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- DÍAS 3-6 -->
+    <div class="day-card">
+      <div class="day-header">
+        <div>
+          <div class="day-label">Semana 1</div>
+          <div class="day-num">Días 3–6</div>
+        </div>
+        <span class="day-badge badge-routine">RUTINA</span>
+      </div>
+      <div class="day-body">
+
+        <div class="task">
+          <div class="task-main" onclick="toggleDone(this)">
+            <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="task-content"><span class="task-text"><span class="task-tag tag-wu">Wake Up</span>5 textos/audios — rotar siempre, nunca repetir</span></div>
+          </div>
+          <button class="toggle-scripts" onclick="toggleScripts(this)">Más scripts <span class="arrow">▼</span></button>
+          <div class="scripts">
+            <div class="scripts-title">Variaciones Wake Up</div>
+            <div class="script-item">Te extrañé toda la noche baby... ¿desayunamos juntos? ☕</div>
+            <div class="script-item">¿Estás listo para empezar el día conmigo? 😘</div>
+            <div class="script-item">Voicenote: "Hola hola... ¿cómo amaneciste hoy?"</div>
+            <div class="script-item">Acabo de salir de la ducha... ¿me ayudás a elegir qué ponerme? 👀</div>
+          </div>
+        </div>
+
+        <div class="task">
+          <div class="task-main" onclick="toggleDone(this)">
+            <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="task-content"><span class="task-text"><span class="task-tag tag-ctx">Context</span>20 mensajes SFW + encuestas (mañana + mediodía)</span></div>
+          </div>
+          <button class="toggle-scripts" onclick="toggleScripts(this)">Más scripts <span class="arrow">▼</span></button>
+          <div class="scripts">
+            <div class="scripts-title">Encuestas para alternar</div>
+            <div class="script-item">¿Te gusta más A o B? [2 fotos con outfit distinto]</div>
+            <div class="script-item">¿Cuál sería tu fantasía conmigo? 🔥 Cuéntame</div>
+            <div class="script-item">¿Qué hago hoy? 🛁 Bath set · 🪞 Mirror set · 🛏️ Bed set</div>
+            <div class="script-item">¿Mañana o noche, cuándo te vienen mejor mis mensajes? 👀</div>
+          </div>
+        </div>
+
+        <div class="task">
+          <div class="task-main" onclick="toggleDone(this)">
+            <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="task-content"><span class="task-text"><span class="task-tag tag-ppv">PPV</span>10 video + PPV — horas pico tarde/noche</span></div>
+          </div>
+          <button class="toggle-scripts" onclick="toggleScripts(this)">Más scripts <span class="arrow">▼</span></button>
+          <div class="scripts">
+            <div class="scripts-title">PPV variaciones</div>
+            <div class="script-item">$9 — Te tengo un regalito... 🎁 abrílo, no te vas a arrepentir 🔒</div>
+            <div class="script-item">$15 — Esto lo grabé hoy pensando exactamente en VOS 🔒🔥</div>
+            <div class="script-item">$25 — Ok ya no me aguanto más... necesito que veas esto baby 🔒💦</div>
+            <div class="script-item">Variá siempre el preview — nunca la misma miniatura dos veces</div>
+          </div>
+        </div>
+
+        <div class="task">
+          <div class="task-main" onclick="toggleDone(this)">
+            <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="task-content"><span class="task-text"><span class="task-tag tag-drp">Drops</span>10 collages entre 18–23hs</span></div>
+          </div>
+        </div>
+
+        <div class="task">
+          <div class="task-main" onclick="toggleDone(this)">
+            <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="task-content"><span class="task-text"><span class="task-tag tag-gn">Goodnight</span>10 voice notes + fotos caseras</span></div>
+          </div>
+        </div>
+
+        <div class="task">
+          <div class="task-main" onclick="toggleDone(this)">
+            <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="task-content"><span class="task-text"><span class="task-tag tag-fix">Feed</span>1 post mañana + 1 post noche</span></div>
+          </div>
+        </div>
+
+        <div class="task">
+          <div class="task-main" onclick="toggleDone(this)">
+            <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="task-content"><span class="task-text"><span class="task-tag tag-fix">Listas</span>Borrar lista "Today" antes de dormir + seguir expirados (máx 100)</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- DÍA 7 -->
+    <div class="day-card special">
+      <div class="day-header">
+        <div>
+          <div class="day-label">Semana 1 · Lunes</div>
+          <div class="day-num">Día 7</div>
+        </div>
+        <span class="day-badge badge-review">REPORTE</span>
+      </div>
+      <div class="day-body">
+
+        <div class="task">
+          <div class="task-main" onclick="toggleDone(this)">
+            <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="task-content"><span class="task-text"><span class="task-tag tag-rep">Reporte</span>Anotar cuántos mass messages mandaste</span></div>
+          </div>
+        </div>
+
+        <div class="task">
+          <div class="task-main" onclick="toggleDone(this)">
+            <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="task-content"><span class="task-text"><span class="task-tag tag-rep">Reporte</span>Tasa de apertura general</span></div>
+          </div>
+        </div>
+
+        <div class="task">
+          <div class="task-main" onclick="toggleDone(this)">
+            <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="task-content"><span class="task-text"><span class="task-tag tag-rep">Reporte</span>Cuántos compraron PPV + ingresos por tipo</span></div>
+          </div>
+        </div>
+
+        <div class="task">
+          <div class="task-main" onclick="toggleDone(this)">
+            <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="task-content"><span class="task-text"><span class="task-tag tag-rep">Reporte</span>Fans nuevos de la semana</span></div>
+          </div>
+        </div>
+
+        <div class="task">
+          <div class="task-main" onclick="toggleDone(this)">
+            <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="task-content"><span class="task-text"><span class="task-tag tag-rep">Reporte</span>Drops hechos por día (meta: 10 diarios)</span></div>
+          </div>
+        </div>
+
+        <div class="task">
+          <div class="task-main" onclick="toggleDone(this)">
+            <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="task-content"><span class="task-text"><span class="task-tag tag-rep">Reporte</span>Mandar todo a Sol para ajustar semana 2</span></div>
+          </div>
+        </div>
+
+        <div class="task">
+          <div class="task-main" onclick="toggleDone(this)">
+            <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="task-content"><span class="task-text"><span class="task-tag tag-wu">Rutina</span>Mantener la rutina diaria completa también este día</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SEMANA 2 -->
+<div class="week-panel" id="week2">
+  <div class="day-grid">
+
+    <!-- DÍA 8 -->
+    <div class="day-card special">
+      <div class="day-header">
+        <div>
+          <div class="day-label">Semana 2</div>
+          <div class="day-num">Día 8</div>
+        </div>
+        <span class="day-badge badge-start">ACTIVAR DRIP</span>
+      </div>
+      <div class="day-body">
+
+        <div class="task">
+          <div class="task-main" onclick="toggleDone(this)">
+            <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="task-content"><span class="task-text"><span class="task-tag tag-drp">Drip</span>Preparar 3 sets de drip en bóveda ($0→$9→$15→$25→$40→$60)</span></div>
+          </div>
+        </div>
+
+        <div class="task">
+          <div class="task-main" onclick="toggleDone(this)">
+            <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="task-content"><span class="task-text"><span class="task-tag tag-drp">Drip</span>Iniciar Drip Set 1 con los fans más activos de semana 1</span></div>
+          </div>
+          <button class="toggle-scripts" onclick="toggleScripts(this)">Ver scripts drip <span class="arrow">▼</span></button>
+          <div class="scripts">
+            <div class="scripts-title">Drip Method — captions por video</div>
+            <div class="script-item">$0 (gancho) — Baby te tengo un regalo, no me preguntes por qué 🎁 Abrílo y decime qué te parece</div>
+            <div class="script-item">$9 (video 1) — ¿Te gustó? Tengo más... esto es lo que pasó después 🔒</div>
+            <div class="script-item">$15 (video 2) — Ok ya estoy excitada de pensar en vos viéndolo... mirá esto 🔥🔒</div>
+            <div class="script-item">$25 (video 3) — Necesito que veas hasta dónde llegué baby... no pude parar 💦🔒</div>
+            <div class="script-item">$40 (video 4) — Esto NADIE lo vio. Es lo más íntimo que tengo. Solo para vos 🔒🔥</div>
+            <div class="script-item">$60 (cierre) — El final... acabé pensando en vos baby. Es tuyo 🔒💋</div>
+          </div>
+        </div>
+
+        <div class="task">
+          <div class="task-main" onclick="toggleDone(this)">
+            <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="task-content"><span class="task-text"><span class="task-tag tag-wu">Rutina</span>50 masivos diarios completos (Wake Up + Context + PPV + Goodnight)</span></div>
+          </div>
+        </div>
+
+        <div class="task">
+          <div class="task-main" onclick="toggleDone(this)">
+            <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="task-content"><span class="task-text"><span class="task-tag tag-drp">Drops</span>10 collages 18–23hs</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- DÍA 9 -->
+    <div class="day-card special">
+      <div class="day-header">
+        <div>
+          <div class="day-label">Semana 2</div>
+          <div class="day-num">Día 9</div>
+        </div>
+        <span class="day-badge badge-start">TOP FANS</span>
+      </div>
+      <div class="day-body">
+
+        <div class="task">
+          <div class="task-main" onclick="toggleDone(this)">
+            <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="task-content"><span class="task-text"><span class="task-tag tag-fix">Top Fans</span>Lanzar campaña Top Fans</span></div>
+          </div>
+          <button class="toggle-scripts" onclick="toggleScripts(this)">Ver campaña <span class="arrow">▼</span></button>
+          <div class="scripts">
+            <div class="scripts-title">Campaña Top Fans — copiar tal cual</div>
+            <div class="script-item">Baby creé algo especial para los que realmente me importan 💕 Estoy abriendo mi lista TOP LOVERS 👑 — 🥇 Platinum $60 · contenido exclusivo diario + notas de voz — 🥈 Gold $30 · contenido exclusivo semanal — 🥉 Silver $15 · acceso especial — Solo 3 spots 🔥 ¿Estás?</div>
+          </div>
+        </div>
+
+        <div class="task">
+          <div class="task-main" onclick="toggleDone(this)">
+            <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="task-content"><span class="task-text"><span class="task-tag tag-fix">Top Fans</span>Agregar compradores +$30 a lista Top Spenders</span></div>
+          </div>
+        </div>
+
+        <div class="task">
+          <div class="task-main" onclick="toggleDone(this)">
+            <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="task-content"><span class="task-text"><span class="task-tag tag-ppv">PPV $25+</span>PPV diferenciado para Top Spenders</span></div>
+          </div>
+          <button class="toggle-scripts" onclick="toggleScripts(this)">Ver scripts <span class="arrow">▼</span></button>
+          <div class="scripts">
+            <div class="scripts-title">PPV exclusivo Top Spenders</div>
+            <div class="script-item">Esto solo se lo mando a mis favoritos baby... y vos sos uno 👑🔒</div>
+            <div class="script-item">No quería compartir esto con cualquiera... pero contigo sí 🔥🔒</div>
+            <div class="script-item">Vos sabés que para vos tengo lo mejor... mirá 🔒💦</div>
+          </div>
+        </div>
+
+        <div class="task">
+          <div class="task-main" onclick="toggleDone(this)">
+            <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="task-content"><span class="task-text"><span class="task-tag tag-wu">Rutina</span>Rutina diaria de 50 masivos + drops + feed</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- DÍAS 10-13 -->
+    <div class="day-card">
+      <div class="day-header">
+        <div>
+          <div class="day-label">Semana 2</div>
+          <div class="day-num">Días 10–13</div>
+        </div>
+        <span class="day-badge badge-routine">RUTINA + DRIP</span>
+      </div>
+      <div class="day-body">
+
+        <div class="task">
+          <div class="task-main" onclick="toggleDone(this)">
+            <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="task-content"><span class="task-text"><span class="task-tag tag-wu">Wake Up</span>5 textos/audios — cada 30-45 min</span></div>
+          </div>
+          <button class="toggle-scripts" onclick="toggleScripts(this)">Más variaciones <span class="arrow">▼</span></button>
+          <div class="scripts">
+            <div class="scripts-title">Wake Up — semana 2</div>
+            <div class="script-item">Te soñé otra vez baby... esta vez fue distinto 🙈</div>
+            <div class="script-item">Voicenote: "¿Sabés qué? Me desperté pensando en algo que me dijiste..."</div>
+            <div class="script-item">Necesito tu atención 5 min... ¿podés? 👀</div>
+            <div class="script-item">¿Vino solo o con leche el café? Te tengo una sorpresa hoy ☕🎁</div>
+          </div>
+        </div>
+
+        <div class="task">
+          <div class="task-main" onclick="toggleDone(this)">
+            <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="task-content"><span class="task-text"><span class="task-tag tag-ctx">Context</span>20 SFW + encuestas — diferenciar Dominant vs Guided</span></div>
+          </div>
+          <button class="toggle-scripts" onclick="toggleScripts(this)">Ver diferencias <span class="arrow">▼</span></button>
+          <div class="scripts">
+            <div class="scripts-title">Lista Dominant vs Guided</div>
+            <div class="script-item">Dominant: "Decime qué querés que haga baby... estoy esperando órdenes 😈"</div>
+            <div class="script-item">Dominant: "Me gusta cuando tomás el control... ¿qué te imaginás conmigo? 🔥"</div>
+            <div class="script-item">Guided: "Necesito que me guíes baby... ¿qué hago primero? 🙈"</div>
+            <div class="script-item">Guided: "Estoy en tus manos hoy... decime paso a paso 👀"</div>
+          </div>
+        </div>
+
+        <div class="task">
+          <div class="task-main" onclick="toggleDone(this)">
+            <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="task-content"><span class="task-text"><span class="task-tag tag-ppv">PPV</span>10 masivos PPV + nocturnos programados</span></div>
+          </div>
+        </div>
+
+        <div class="task">
+          <div class="task-main" onclick="toggleDone(this)">
+            <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="task-content"><span class="task-text"><span class="task-tag tag-drp">Drops</span>10 collages 18–23hs</span></div>
+          </div>
+        </div>
+
+        <div class="task">
+          <div class="task-main" onclick="toggleDone(this)">
+            <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="task-content"><span class="task-text"><span class="task-tag tag-gn">Goodnight</span>10 voice notes + fotos caseras</span></div>
+          </div>
+        </div>
+
+        <div class="task">
+          <div class="task-main" onclick="toggleDone(this)">
+            <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="task-content"><span class="task-text"><span class="task-tag tag-drp">Drip</span>Avanzar drips activos — siguiente video solo cuando abran el anterior</span></div>
+          </div>
+        </div>
+
+        <div class="task">
+          <div class="task-main" onclick="toggleDone(this)">
+            <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="task-content"><span class="task-text"><span class="task-tag tag-fix">Feed + Listas</span>2 posts diarios · Borrar "Today" cada noche · Seguir expirados máx 100</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- DÍA 14 -->
+    <div class="day-card special">
+      <div class="day-header">
+        <div>
+          <div class="day-label">Semana 2 · Lunes</div>
+          <div class="day-num">Día 14</div>
+        </div>
+        <span class="day-badge badge-review">REPORTE</span>
+      </div>
+      <div class="day-body">
+
+        <div class="task">
+          <div class="task-main" onclick="toggleDone(this)">
+            <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="task-content"><span class="task-text"><span class="task-tag tag-rep">Reporte</span>Mass messages totales + tasa apertura semana 2</span></div>
+          </div>
+        </div>
+
+        <div class="task">
+          <div class="task-main" onclick="toggleDone(this)">
+            <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="task-content"><span class="task-text"><span class="task-tag tag-rep">Reporte</span>PPV compradores + ingresos totales</span></div>
+          </div>
+        </div>
+
+        <div class="task">
+          <div class="task-main" onclick="toggleDone(this)">
+            <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="task-content"><span class="task-text"><span class="task-tag tag-rep">Reporte</span>Fans que completaron drip + ingresos por drip</span></div>
+          </div>
+        </div>
+
+        <div class="task">
+          <div class="task-main" onclick="toggleDone(this)">
+            <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="task-content"><span class="task-text"><span class="task-tag tag-rep">Reporte</span>Respuesta a campaña Top Fans (cuántos Platinum/Gold/Silver)</span></div>
+          </div>
+        </div>
+
+        <div class="task">
+          <div class="task-main" onclick="toggleDone(this)">
+            <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="task-content"><span class="task-text"><span class="task-tag tag-rep">Reporte</span>Fans nuevos totales + conversión del perfil</span></div>
+          </div>
+        </div>
+
+        <div class="task">
+          <div class="task-main" onclick="toggleDone(this)">
+            <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="task-content"><span class="task-text"><span class="task-tag tag-rep">Reporte</span>Mandar todo a Sol — ajustar plan del mes</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<button class="reset-btn" onclick="resetAll()">Resetear progreso</button>
+
+<div class="footer">
+  <a href="https://instagram.com/tucuentaonlyf">instagram.com/tucuentaonlyf</a> · <a href="https://t.me/Tucuentaonly">t.me/Tucuentaonly</a>
+</div>
+
+<script>
+  const STORAGE_KEY = 'kendravibes_roadmap_v2';
+
+  function getState() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch { return {}; }
+  }
+  function saveState(s) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); } catch {}
+  }
+
+  function toggleDone(el) {
+    const task = el.closest('.task');
+    task.classList.toggle('done');
+    persistAll();
+    updateProgress();
+  }
+
+  function toggleScripts(btn) {
+    event.stopPropagation();
+    btn.closest('.task').classList.toggle('show-scripts');
+  }
+
+  function persistAll() {
+    const state = {};
+    document.querySelectorAll('.task').forEach((t, i) => {
+      state[i] = t.classList.contains('done');
+    });
+    saveState(state);
+  }
+
+  function loadAll() {
+    const state = getState();
+    document.querySelectorAll('.task').forEach((t, i) => {
+      if (state[i]) t.classList.add('done');
+    });
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const all = document.querySelectorAll('.task');
+    const done = document.querySelectorAll('.task.done');
+    const pct = all.length ? Math.round((done.length / all.length) * 100) : 0;
+    document.getElementById('progressBar').style.width = pct + '%';
+    document.getElementById('progressPct').textContent = pct + '%';
+  }
+
+  function switchWeek(n) {
+    document.querySelectorAll('.week-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('week' + n).classList.add('active');
+    document.querySelectorAll('.tab')[n - 1].classList.add('active');
+    updateProgress();
+  }
+
+  function resetAll() {
+    if (!confirm('¿Resetear todo el progreso?')) return;
+    saveState({});
+    document.querySelectorAll('.task').forEach(t => {
+      t.classList.remove('done');
+      t.classList.remove('show-scripts');
+    });
+    updateProgress();
+  }
+
+  loadAll();
+</script>
+</body>
+</html>
